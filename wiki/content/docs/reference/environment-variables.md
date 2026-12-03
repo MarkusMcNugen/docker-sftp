@@ -45,4 +45,4 @@ Every variable the container reads. All are optional. A value the image does not
 
 `SFTP_PORT`, `SFTP_LOG_TRANSFERS`, `SFTP_UMASK`, `SFTP_CRYPTO_POLICY`, `SFTP_AUTH_LOG_MAX_BYTES`, `SFTP_COUNTRY_RULE`, `SFTP_COUNTRIES`, the four `FILES_SHARE` settings and the six `SIGNIN` settings can also be set in `/config/sshd/settings.conf`, which the web UI writes; a variable set in the environment wins ([How To Apply Changes Without A Restart](../../how-to/apply-changes-live/#settings-in-config)).
 
-`SFTP_PORT`, `SFTP_LOG_TRANSFERS`, `SFTP_UMASK` and `SFTP_CRYPTO_POLICY` reach sshd as command-line options, which take precedence over the sshd configuration files ([How To Change sshd Settings](../../how-to/change-sshd-settings/#settings-the-environment-controls)).
+`SFTP_PORT`, `SFTP_LOG_TRANSFERS`, `SFTP_UMASK` and `SFTP_CRYPTO_POLICY` reach sshd as command-line options, which take precedence over the sshd configuration files ([How To Change sshd Settings](../../how-to/change-sshd-settings/#settings-sshd-gets-on-its-command-line)).
