@@ -27,4 +27,5 @@ Task-oriented recipes. Each page solves one concrete problem and assumes the bas
   {{< card link="use-the-web-ui/" title="How To Use The Admin Web UI" subtitle="Turning it on, the first admin, roles, a reverse proxy, and lost access." >}}
   {{< card link="use-the-file-browser/" title="How To Use The File Browser" subtitle="Letting accounts in, what it does, managers, and share links." >}}
   {{< card link="block-countries/" title="How To Block Countries" subtitle="Block or allow countries, what always passes, and DB-IP or MaxMind data." >}}
+  {{< card link="hold-unusual-sign-ins/" title="How To Hold Unusual Sign-ins" subtitle="Approval for sign-ins from new places or impossible travel, and lockdowns during a password spray." >}}
 {{< /cards >}}
