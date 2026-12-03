@@ -11,11 +11,11 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](https://github.com/MarkusMcNugen/docker-sftp/blob/main/LICENSE.txt)
 [![Debian 13 | OpenSSH 10](https://img.shields.io/badge/Debian%2013-OpenSSH%2010-A81D33.svg?style=flat-square)](https://www.debian.org/releases/trixie/)
 
-**[Documentation](https://markusmcnugen.github.io/docker-sftp/)** | [Your First Server](https://markusmcnugen.github.io/docker-sftp/docs/tutorials/first-server/) | [Changelog](https://github.com/MarkusMcNugen/docker-sftp/blob/main/CHANGELOG.md)
+**[Documentation](https://wiki.variablyconstant.com/docker-sftp/)** | [Your First Server](https://wiki.variablyconstant.com/docker-sftp/tutorial/first-server/) | [Changelog](https://github.com/MarkusMcNugen/docker-sftp/blob/main/CHANGELOG.md)
 
 Each account is jailed in its home directory, fail2ban bans password guessers, and one `/config` volume holds everything, applied again on every start.
 
-<a href="https://markusmcnugen.github.io/docker-sftp/docs/how-to/use-the-web-ui/">
+<a href="https://wiki.variablyconstant.com/docker-sftp/how-to/use-the-web-ui/">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarkusMcNugen/docker-sftp/main/.github/dashboard-dark.png">
 <img src="https://raw.githubusercontent.com/MarkusMcNugen/docker-sftp/main/.github/dashboard.png" alt="The admin web UI's Status page: accounts, sessions, bans, sign-in and transfer charts, and who is connected">
@@ -54,14 +54,14 @@ Each account is jailed in its home directory, fail2ban bans password guessers, a
 <details open>
 <summary><b>What you get</b></summary>
 
-- [SFTP only](https://markusmcnugen.github.io/docker-sftp/docs/explanation/security-model/), each account jailed in its home folder, with no shells and no forwarding.
-- [fail2ban](https://markusmcnugen.github.io/docker-sftp/docs/how-to/tune-fail2ban/) bans password guessers, repeat offenders for longer, and [country rules](https://markusmcnugen.github.io/docker-sftp/docs/how-to/block-countries/) drop whole countries.
-- [Sign-ins from unusual places wait for approval](https://markusmcnugen.github.io/docker-sftp/docs/how-to/hold-unusual-sign-ins/), and a password spray locks an account to its own networks.
-- An optional [admin web UI](https://markusmcnugen.github.io/docker-sftp/docs/how-to/use-the-web-ui/) for accounts, keys, bans and settings, behind argon2id passwords, two-factor codes and an audit log.
-- An optional [file browser](https://markusmcnugen.github.io/docker-sftp/docs/how-to/use-the-file-browser/) where account holders work with their files, behind a web password and two-factor, with their own permissions.
-- [Accounts](https://markusmcnugen.github.io/docker-sftp/docs/how-to/add-users/) from a file, an environment variable or a Docker secret, with [permissions](https://markusmcnugen.github.io/docker-sftp/docs/how-to/set-account-permissions/), [groups](https://markusmcnugen.github.io/docker-sftp/docs/how-to/group-accounts/) and [rsync](https://markusmcnugen.github.io/docker-sftp/docs/how-to/allow-rsync/) per account.
-- [Changes apply live](https://markusmcnugen.github.io/docker-sftp/docs/how-to/apply-changes-live/), without a restart or dropped sessions.
-- Debian 13 and OpenSSH 10 with post-quantum key exchange, rebuilt every week; [ten capabilities](https://markusmcnugen.github.io/docker-sftp/docs/how-to/harden-the-container/) and `no-new-privileges`; amd64 and arm64.
+- [SFTP only](https://wiki.variablyconstant.com/docker-sftp/explanation/security-model/), each account jailed in its home folder, with no shells and no forwarding.
+- [fail2ban](https://wiki.variablyconstant.com/docker-sftp/how-to/tune-fail2ban/) bans password guessers, repeat offenders for longer, and [country rules](https://wiki.variablyconstant.com/docker-sftp/how-to/block-countries/) drop whole countries.
+- [Sign-ins from unusual places wait for approval](https://wiki.variablyconstant.com/docker-sftp/how-to/hold-unusual-sign-ins/), and a password spray locks an account to its own networks.
+- An optional [admin web UI](https://wiki.variablyconstant.com/docker-sftp/how-to/use-the-web-ui/) for accounts, keys, bans and settings, behind argon2id passwords, two-factor codes and an audit log.
+- An optional [file browser](https://wiki.variablyconstant.com/docker-sftp/how-to/use-the-file-browser/) where account holders work with their files, behind a web password and two-factor, with their own permissions.
+- [Accounts](https://wiki.variablyconstant.com/docker-sftp/how-to/add-users/) from a file, an environment variable or a Docker secret, with [permissions](https://wiki.variablyconstant.com/docker-sftp/how-to/set-account-permissions/), [groups](https://wiki.variablyconstant.com/docker-sftp/how-to/group-accounts/) and [rsync](https://wiki.variablyconstant.com/docker-sftp/how-to/allow-rsync/) per account.
+- [Changes apply live](https://wiki.variablyconstant.com/docker-sftp/how-to/apply-changes-live/), without a restart or dropped sessions.
+- Debian 13 and OpenSSH 10 with post-quantum key exchange, rebuilt every week; [ten capabilities](https://wiki.variablyconstant.com/docker-sftp/how-to/harden-the-container/) and `no-new-privileges`; amd64 and arm64.
 
 </details>
 
@@ -84,7 +84,7 @@ sftp -P 2222 alice@localhost
 
 Alice lands in `/` of her jail and can write to `upload`, which is `/srv/sftp/alice` on the host. The first start generates host keys in `/config/sshd/keys` and prints their fingerprints in `docker logs sftp`; compare them with what your client shows on first connect.
 
-[Your First Server](https://markusmcnugen.github.io/docker-sftp/docs/tutorials/first-server/) walks through key logins and fail2ban as well. [`compose.yaml`](https://github.com/MarkusMcNugen/docker-sftp/blob/main/compose.yaml) is a deployment with every hardening option.
+[Your First Server](https://wiki.variablyconstant.com/docker-sftp/tutorial/first-server/) walks through key logins and fail2ban as well. [`compose.yaml`](https://github.com/MarkusMcNugen/docker-sftp/blob/main/compose.yaml) is a deployment with every hardening option.
 
 ## Why this image
 
@@ -104,7 +104,7 @@ bob::1002:100:inbox,outbox
 carol:$y$j9T$6IoIpga7qoVTKEtg7uOmk.$wqs4plcBkLh9AkLUNTXVh2MqiT4GaFcVqfk.9yQ.N/0:e:1003
 ```
 
-Bob has no password and logs in with the key in `/config/userkeys/bob.pub`. Carol's password is a hash from `docker run --rm -it markusmcnugen/sftp mkpasswd -m yescrypt`. Options at the end of a line set permissions, rsync, file browser access, groups and limits. The grammar, the options, the other sources of accounts and every rule are in [users.conf](https://markusmcnugen.github.io/docker-sftp/docs/reference/users-conf/).
+Bob has no password and logs in with the key in `/config/userkeys/bob.pub`. Carol's password is a hash from `docker run --rm -it markusmcnugen/sftp mkpasswd -m yescrypt`. Options at the end of a line set permissions, rsync, file browser access, groups and limits. The grammar, the options, the other sources of accounts and every rule are in [users.conf](https://wiki.variablyconstant.com/docker-sftp/reference/users-conf/).
 
 ## Settings
 
@@ -131,7 +131,7 @@ Bob has no password and logs in with the key in `/config/userkeys/bob.pub`. Caro
 
 </details>
 
-The web UI's Settings page writes the server settings to `/config/sshd/settings.conf`; a variable set in the environment wins. sshd settings go in `/config/sshd/sshd_config.d/*.conf` and fail2ban settings in `/config/fail2ban/jail.local`. The [Environment Variables](https://markusmcnugen.github.io/docker-sftp/docs/reference/environment-variables/) and [/config Volume](https://markusmcnugen.github.io/docker-sftp/docs/reference/config-volume/) references list every value and path.
+The web UI's Settings page writes the server settings to `/config/sshd/settings.conf`; a variable set in the environment wins. sshd settings go in `/config/sshd/sshd_config.d/*.conf` and fail2ban settings in `/config/fail2ban/jail.local`. The [Environment Variables](https://wiki.variablyconstant.com/docker-sftp/reference/environment-variables/) and [/config Volume](https://wiki.variablyconstant.com/docker-sftp/reference/config-volume/) references list every value and path.
 
 ## Security
 
@@ -141,11 +141,11 @@ The web UI's Settings page writes the server settings to `/config/sshd/settings.
 - The `modern` crypto policy keeps plain `hmac-sha2-256` and `hmac-sha2-512` last in the list of MACs (message authentication codes, which detect tampering) for clients without encrypt-then-MAC, such as paramiko. `SFTP_CRYPTO_POLICY=strict` removes them.
 - Anyone who can write `/config` controls the accounts and runs startup scripts as root.
 
-[Security Model](https://markusmcnugen.github.io/docker-sftp/docs/explanation/security-model/) covers each measure and its limits.
+[Security Model](https://wiki.variablyconstant.com/docker-sftp/explanation/security-model/) covers each measure and its limits.
 
 ## Upgrading from 1.x
 
-Point the image at the existing `/config`. `users.conf`, host keys, user keys and the ban database are read as they are. An untouched 1.x `sshd_config` or `jail.conf` is renamed `*.legacy` and the hardened defaults apply; an edited one is still used, with a warning. Add `NET_ADMIN` and `NET_RAW`. [How To Upgrade From 1.x](https://markusmcnugen.github.io/docker-sftp/docs/how-to/upgrade-from-1x/) lists what to move by hand.
+Point the image at the existing `/config`. `users.conf`, host keys, user keys and the ban database are read as they are. An untouched 1.x `sshd_config` or `jail.conf` is renamed `*.legacy` and the hardened defaults apply; an edited one is still used, with a warning. Add `NET_ADMIN` and `NET_RAW`. [How To Upgrade From 1.x](https://wiki.variablyconstant.com/docker-sftp/how-to/upgrade-from-1x/) lists what to move by hand.
 
 ## Repository layout
 
@@ -175,7 +175,7 @@ tests/run-tests.sh sftp                     # ENGINE=podman for Podman
 SCENARIOS="main options" tests/run-tests.sh sftp
 ```
 
-The suite starts real servers on a private network and drives them with OpenSSH clients from other containers: password, hash and key logins, the jail, refused shells, forwarding and weak crypto, transfer logs, bans, log rotation, reconciliation across a restart, permissions and groups, the country rules, live apply, the admin web UI and the file browser over HTTPS, the minimal capability set, 1.x migration, and refused configurations. [How To Build And Test The Image](https://markusmcnugen.github.io/docker-sftp/docs/how-to/build-and-test/) describes each scenario.
+The suite starts real servers on a private network and drives them with OpenSSH clients from other containers: password, hash and key logins, the jail, refused shells, forwarding and weak crypto, transfer logs, bans, log rotation, reconciliation across a restart, permissions and groups, the country rules, live apply, the admin web UI and the file browser over HTTPS, the minimal capability set, 1.x migration, and refused configurations. [How To Build And Test The Image](https://wiki.variablyconstant.com/docker-sftp/how-to/build-and-test/) describes each scenario.
 
 `.github/workflows/release.yml` runs on a `v*` tag, every week, and by hand. It lints, runs the suite on a native x86 runner and a native arm64 runner, scans with Trivy, and publishes to Docker Hub and GHCR with an SBOM and provenance.
 
@@ -187,7 +187,7 @@ The suite starts real servers on a private network and drives them with OpenSSH 
 
 ## Wiki
 
-The documentation site is at **[markusmcnugen.github.io/docker-sftp](https://markusmcnugen.github.io/docker-sftp/)**, built from [`wiki/`](https://github.com/MarkusMcNugen/docker-sftp/tree/main/wiki) by `.github/workflows/wiki-deploy.yml` on every push to main. It is a Hugo site using the Hextra theme, organized by the Diataxis framework:
+The documentation is at **[wiki.variablyconstant.com/docker-sftp](https://wiki.variablyconstant.com/docker-sftp/)**, built from the pages in [`wiki/`](https://github.com/MarkusMcNugen/docker-sftp/tree/main/wiki) and organized by the Diataxis framework:
 
 - a tutorial that builds a first server, from an empty folder to key logins and a ban;
 - nineteen how-to guides: users, hashed passwords, public keys, permissions, groups, shared folders, applying changes live, sshd settings, fail2ban, transfer logs, rsync, hardening, Unraid, upgrading from 1.x, the admin web UI, the file browser, country rules, building and testing, and fixing failures;
@@ -202,7 +202,7 @@ The documentation site is at **[markusmcnugen.github.io/docker-sftp](https://mar
 - [IP Geolocation by DB-IP](https://db-ip.com): the image carries DB-IP's IP to Country Lite database, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - With a MaxMind key, this product includes GeoLite2 data created by MaxMind, available from [maxmind.com](https://www.maxmind.com).
 - The web UI bundles **[htmx](https://htmx.org)** (0BSD), **[Phosphor Icons](https://phosphoricons.com)** (MIT), **[flag-icons](https://github.com/lipis/flag-icons)** (MIT) and the **[Geist](https://vercel.com/font)** fonts (SIL Open Font License 1.1); their licenses are in `webui/assets/licenses/`.
-- **[Hextra](https://github.com/imfing/hextra)** is the wiki's theme.
+- **[Hextra](https://github.com/imfing/hextra)** is the theme of the Hugo site in `wiki/`.
 
 ## Use of AI tools
 
