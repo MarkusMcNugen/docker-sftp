@@ -107,7 +107,7 @@ impl PublicKey {
 
     /// The fingerprint ssh-keygen -l prints: SHA256 of the key blob.
     pub fn fingerprint(&self) -> String {
-        let digest = ring::digest::digest(&ring::digest::SHA256, &self.blob);
+        let digest = aws_lc_rs::digest::digest(&aws_lc_rs::digest::SHA256, &self.blob);
         format!("SHA256:{}", STANDARD_NO_PAD.encode(digest.as_ref()))
     }
 

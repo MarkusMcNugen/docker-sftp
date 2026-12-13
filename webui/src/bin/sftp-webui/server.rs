@@ -70,7 +70,13 @@ fn tls_config(tls_dir: &str) -> Result<rustls::ServerConfig> {
     let pairs: Vec<String> = fingerprint.as_bytes().chunks(2).map(|c| String::from_utf8_lossy(c).to_uppercase()).collect();
     log(&format!("TLS certificate SHA-256 fingerprint {}", pairs.join(":")));
     let key = PrivateKeyDer::from_pem_file(&key_path).with_context(|| format!("{} is not a PEM private key", key_path.display()))?;
-    let provider = Arc::new(rustls::crypto::ring::default_provider());
+    server_config(certs, key)
+}
+
+/// TLS 1.3 only, on aws-lc-rs, whose key exchange groups list the
+/// post-quantum hybrid X25519MLKEM768 first and include X25519.
+fn server_config(certs: Vec<CertificateDer<'static>>, key: PrivateKeyDer<'static>) -> Result<rustls::ServerConfig> {
+    let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
     let mut config = rustls::ServerConfig::builder_with_provider(provider)
         .with_protocol_versions(&[&rustls::version::TLS13])
         .context("cannot set up TLS 1.3")?
@@ -184,5 +190,87 @@ async fn connection(tcp: TcpStream, peer: IpAddr, acceptor: Option<TlsAcceptor>,
             http.serve_connection(TokioIo::new(tls), service).await.context("HTTP error")
         }
         None => http.serve_connection(TokioIo::new(tcp), service).await.context("HTTP error"),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rustls::NamedGroup;
+    use rustls::pki_types::{PrivatePkcs8KeyDer, ServerName};
+
+    fn test_server_config() -> (rustls::ServerConfig, CertificateDer<'static>) {
+        let generated = rcgen::generate_simple_self_signed(vec!["localhost".to_string()]).expect("a test certificate");
+        let cert = generated.cert.der().clone();
+        let key = PrivateKeyDer::Pkcs8(PrivatePkcs8KeyDer::from(generated.signing_key.serialize_der()));
+        (server_config(vec![cert.clone()], key).expect("the server's TLS config"), cert)
+    }
+
+    /// Moves every TLS record `from` has to send into `to`, which processes it.
+    fn transfer(from: &mut rustls::Connection, to: &mut rustls::Connection) -> Result<(), rustls::Error> {
+        let mut records = Vec::new();
+        while from.wants_write() {
+            from.write_tls(&mut records).map_err(|e| rustls::Error::General(e.to_string()))?;
+        }
+        let mut unread = records.as_slice();
+        while !unread.is_empty() {
+            to.read_tls(&mut unread).map_err(|e| rustls::Error::General(e.to_string()))?;
+            to.process_new_packets()?;
+        }
+        Ok(())
+    }
+
+    /// Completes a handshake in memory between the server's TLS config and a
+    /// client offering only `client_groups`, in that order, and returns the
+    /// key exchange group the server agreed.
+    fn agreed_group(client_groups: &[NamedGroup]) -> Result<NamedGroup, rustls::Error> {
+        let (server_config, cert) = test_server_config();
+        let mut provider = rustls::crypto::aws_lc_rs::default_provider();
+        provider.kx_groups.retain(|g| client_groups.contains(&g.name()));
+        provider.kx_groups.sort_by_key(|g| client_groups.iter().position(|n| *n == g.name()));
+        let mut roots = rustls::RootCertStore::empty();
+        roots.add(cert).expect("the test certificate as a root");
+        let client_config = rustls::ClientConfig::builder_with_provider(Arc::new(provider))
+            .with_protocol_versions(&[&rustls::version::TLS13])
+            .expect("TLS 1.3 for the client")
+            .with_root_certificates(roots)
+            .with_no_client_auth();
+        let name = ServerName::try_from("localhost").expect("a server name");
+        let mut client = rustls::Connection::from(rustls::ClientConnection::new(Arc::new(client_config), name).expect("a client connection"));
+        let mut server = rustls::Connection::from(rustls::ServerConnection::new(Arc::new(server_config)).expect("a server connection"));
+        for _ in 0..8 {
+            if !client.is_handshaking() && !server.is_handshaking() {
+                return server
+                    .negotiated_key_exchange_group()
+                    .map(|g| g.name())
+                    .ok_or_else(|| rustls::Error::General("the handshake agreed no key exchange group".into()));
+            }
+            transfer(&mut client, &mut server)?;
+            transfer(&mut server, &mut client)?;
+        }
+        Err(rustls::Error::General("the handshake did not finish in 8 round trips".into()))
+    }
+
+    #[test]
+    fn the_server_lists_the_post_quantum_hybrid_first() {
+        let (config, _) = test_server_config();
+        let groups: Vec<NamedGroup> = config.crypto_provider().kx_groups.iter().map(|g| g.name()).collect();
+        assert_eq!(groups.first(), Some(&NamedGroup::X25519MLKEM768), "{groups:?}");
+        assert!(groups.contains(&NamedGroup::X25519), "{groups:?}");
+    }
+
+    #[test]
+    fn a_client_offering_the_post_quantum_hybrid_gets_it() {
+        assert_eq!(agreed_group(&[NamedGroup::X25519MLKEM768]).expect("a handshake"), NamedGroup::X25519MLKEM768);
+    }
+
+    #[test]
+    fn a_client_offering_the_hybrid_and_x25519_gets_the_hybrid() {
+        assert_eq!(agreed_group(&[NamedGroup::X25519MLKEM768, NamedGroup::X25519]).expect("a handshake"), NamedGroup::X25519MLKEM768);
+    }
+
+    #[test]
+    fn a_client_without_the_hybrid_still_connects_over_x25519() {
+        assert_eq!(agreed_group(&[NamedGroup::X25519]).expect("a handshake"), NamedGroup::X25519);
     }
 }

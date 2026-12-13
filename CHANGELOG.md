@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.3
+
+- The web UI reads JSON with serde_json 1.0.157, which fixes three flaws in 1.0.154: a JSON value from untrusted input could overflow the stack (RUSTSEC-2026-0650), a raw value read from a map skipped validation (RUSTSEC-2026-0649), and a `bool` map key could produce an error message that is not valid UTF-8 (RUSTSEC-2026-0659).
+- The admin web UI and the file browser use aws-lc-rs for TLS in place of ring, so a browser that offers the post-quantum hybrid key exchange X25519MLKEM768, as current browsers do, gets it. Its own random tokens, SHA-256 fingerprints, self-signed certificates and downloads use aws-lc-rs as well.
+- Every dependency of the web UI is at its newest version.
+
 ## 2.3.2
 
 - The log's labels are colored on the console: `entrypoint:` cyan, `warning:` yellow, `fatal:` red; the message text, and the copy the web UI shows, stay plain. `NO_COLOR` set to anything turns the colors off.
