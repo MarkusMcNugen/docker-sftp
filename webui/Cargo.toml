@@ -27,7 +27,7 @@ http-body = "1.1.0"
 http-body-util = "0.1.5"
 hyper = { version = "1", features = ["server", "http1"] }
 hyper-util = { version = "0.1", features = ["tokio", "service"] }
-maxminddb = "0.33.0"
+maxminddb = "0.34.0"
 qrcode = { version = "0.15", default-features = false, features = ["svg"] }
 rcgen = { version = "0.14.11", default-features = false, features = ["aws_lc_rs", "pem", "crypto"] }
 rusqlite = { version = "0.44", features = ["bundled"] }
